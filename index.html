@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hülya Güneş · Portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for a junior .NET and C# backend developer. Visitors read short project cards with simple coloured illustrations, a graduation project, internship experience, skills and contact links. Clean white page with blue accents, like a developer's personal site or online CV.">
+<meta name="description" content="Hülya Güneş — junior .NET / C# backend and full-stack developer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0e1320);--alt:light-dark(#f5f7fb,#131a2a);--ink:light-dark(#111827,#e8ecf4);--mute:light-dark(#5b6475,#a3acbd);
+ --line:light-dark(#e3e7ef,#252e42);--acc:light-dark(#1d4ed8,#7aa2ff);--chip:light-dark(#eef2fb,#1c2538);--chipink:light-dark(#1e3a8a,#c7d5ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.15;margin:0;letter-spacing:-.02em}
+a{color:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding:0 clamp(18px,4vw,32px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;min-height:60px}
+nav b{font-weight:700;margin-right:auto}
+nav .nl{display:flex;gap:22px}
+nav .nl a{text-decoration:none;font-size:15px;color:var(--mute);padding:10px 0}
+nav .nl a:hover,nav .nl a:focus-visible{color:var(--ink)}
+@media(max-width:640px){nav .nl{display:none}}
+.hero{padding:clamp(56px,9vw,104px) 0 clamp(48px,7vw,80px)}
+.hero h1{font-size:clamp(36px,5.5vw,52px);font-weight:700}
+.role{font-size:clamp(18px,2.2vw,21px);color:var(--acc);font-weight:600;margin:12px 0 18px}
+.hero p{color:var(--mute);font-size:17px;max-width:38em;margin:0 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line);color:var(--ink)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+:root:not([data-theme=light]) .btn.pri{color:light-dark(#fff,#0e1320)}
+.btn:hover{border-color:var(--acc)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn svg{width:18px;height:18px}
+section{padding:clamp(56px,8vw,88px) 0}
+.alt{background:var(--alt)}
+h2{font-size:clamp(26px,3.2vw,32px);font-weight:700;margin-bottom:8px}
+.sub{color:var(--mute);margin:0 0 32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:22px}
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+.pic{background:var(--c);color:#fff;padding:26px 20px 18px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.pic svg{width:96px;height:72px}
+.pic span{font-weight:700;font-size:18px;letter-spacing:.01em}
+.body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.kind{font-size:13.5px;font-weight:600;color:var(--acc);margin-bottom:6px}
+.body p{margin:0 0 14px;font-size:15.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:0;list-style:none}
+.chips li{background:var(--chip);color:var(--chipink);font-size:13px;font-weight:500;padding:3px 9px;border-radius:6px}
+.more{margin-top:auto;font-weight:600;font-size:15px;color:var(--acc);text-decoration:none;padding:6px 0}
+.more:hover{text-decoration:underline}
+.cap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:28px;background:var(--bg)}
+.cap .pic{justify-content:center;padding:32px 20px}
+.cap .pic svg{width:120px;height:96px}
+@media(max-width:700px){.cap{grid-template-columns:minmax(0,1fr)}}
+.stats{display:flex;flex-wrap:wrap;gap:8px 26px;margin:0 0 16px;font-size:14px;color:var(--mute)}
+.stats b{display:block;font-size:20px;color:var(--ink)}
+.exp{display:grid;gap:0}
+.job{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:8px 28px;padding:22px 0;border-top:1px solid var(--line)}
+.job:last-child{border-bottom:1px solid var(--line)}
+.job .when{color:var(--mute);font-size:14.5px}
+.job h3{font-size:18px;font-weight:600}
+.job .at{color:var(--acc);font-weight:500;font-size:15px;margin:2px 0 8px}
+.job ul{margin:0;padding-left:18px;font-size:15.5px}
+.job li{margin:4px 0}
+@media(max-width:640px){.job{grid-template-columns:minmax(0,1fr)}}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:26px 32px}
+.skills h3{font-size:16px;font-weight:600;margin-bottom:10px}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,5vw,56px)}
+@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}}
+.about p{margin:0 0 14px}
+.about .lead{font-size:clamp(20px,2.4vw,24px);font-weight:600;line-height:1.35;letter-spacing:-.01em}
+.contact{text-align:center}
+.contact .btns{justify-content:center}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:22px 0}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main"><div class="wrap">
+ <b>Hülya Güneş</b>
+ <span class="nl"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></span>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+ <h1>Hülya Güneş</h1>
+ <div class="role">Junior .NET / C# Backend &amp; Full-Stack Developer</div>
+ <p>Software Engineering graduate. I build ASP.NET Core APIs with Clean Architecture, React and React Native clients, and ship them with tests, Docker and CI.</p>
+ <div class="btns">
+  <a class="btn pri" href="#projects">View projects</a>
+  <a class="btn" href="https://github.com/hlygns"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
+  <a class="btn" href="https://www.linkedin.com/in/hulyaguness"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>LinkedIn</a>
+ </div>
+</div></header>
+
+<main>
+<section id="projects" class="alt"><div class="wrap">
+ <h2>Projects</h2>
+ <p class="sub">Full-stack projects with code, README and Docker setup on GitHub.</p>
+ <div class="grid">
+
+  <article class="card">
+   <div class="pic" style="--c:#4338ca">
+    <svg viewBox="0 0 96 72" fill="none" aria-hidden="true"><rect x="4" y="6" width="26" height="60" rx="4" fill="#ffffff26"/><rect x="35" y="6" width="26" height="60" rx="4" fill="#ffffff26"/><rect x="66" y="6" width="26" height="60" rx="4" fill="#ffffff26"/><rect x="8" y="12" width="18" height="11" rx="2" fill="#fff"/><rect x="8" y="27" width="18" height="11" rx="2" fill="#fff" opacity=".7"/><rect x="39" y="12" width="18" height="11" rx="2" fill="#fff"/><rect x="70" y="12" width="18" height="11" rx="2" fill="#fff" opacity=".7"/><rect x="70" y="27" width="18" height="11" rx="2" fill="#fff"/></svg>
+    <span>TaskBoard</span>
+   </div>
+   <div class="body">
+    <div class="kind">Real-time Kanban task manager</div>
+    <p>Teams create boards, invite members by email and drag cards between columns. Changes appear live for everyone, with email reminders and a mobile app.</p>
+    <ul class="chips"><li>ASP.NET Core</li><li>PostgreSQL</li><li>SignalR</li><li>Redis</li><li>Hangfire</li><li>React</li><li>Docker</li></ul>
+    <a class="more" href="https://github.com/hlygns/TaskBoard">View on GitHub →</a>
+   </div>
+  </article>
+
+  <article class="card">
+   <div class="pic" style="--c:#0f766e">
+    <svg viewBox="0 0 96 72" fill="none" aria-hidden="true"><rect x="6" y="6" width="58" height="60" rx="4" fill="#ffffff26"/><rect x="12" y="14" width="46" height="6" rx="2" fill="#fff"/><rect x="12" y="26" width="46" height="6" rx="2" fill="#fff" opacity=".7"/><rect x="12" y="38" width="46" height="6" rx="2" fill="#fff"/><rect x="12" y="50" width="30" height="6" rx="2" fill="#fff" opacity=".7"/><circle cx="74" cy="46" r="16" fill="#fff"/><path d="M66 46l6 6 11-12" stroke="#0f766e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>DataScrub</span>
+   </div>
+   <div class="body">
+    <div class="kind">Data cleaning platform</div>
+    <p>Finds duplicate records, missing values and inconsistent formats in CSV/Excel files. Every fix is a suggestion with a confidence score that a person approves.</p>
+    <ul class="chips"><li>ASP.NET Core</li><li>SQL Server</li><li>Python</li><li>FastAPI</li><li>Pandas</li><li>React</li></ul>
+    <a class="more" href="https://github.com/hlygns/DataScrub">View on GitHub →</a>
+   </div>
+  </article>
+
+  <article class="card">
+   <div class="pic" style="--c:#1d4ed8">
+    <svg viewBox="0 0 96 72" fill="none" aria-hidden="true"><path d="M14 66V30L48 8l34 22v36" fill="#ffffff26"/><path d="M14 30L48 8l34 22" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><rect x="24" y="36" width="12" height="10" rx="1.5" fill="#fff"/><rect x="42" y="36" width="12" height="10" rx="1.5" fill="#fff" opacity=".7"/><rect x="60" y="36" width="12" height="10" rx="1.5" fill="#fff"/><rect x="41" y="52" width="14" height="14" rx="1.5" fill="#fff"/></svg>
+    <span>StayFlow</span>
+   </div>
+   <div class="body">
+    <div class="kind">Hotel reservation system</div>
+    <p>Multi-tenant platform for boutique hotels: admin panel, guest mobile app and REST API. Prevents double bookings and keeps each hotel's data separate.</p>
+    <ul class="chips"><li>ASP.NET Core</li><li>SQL Server</li><li>Redis</li><li>React</li><li>React Native</li><li>Docker</li></ul>
+    <a class="more" href="https://github.com/hlygns/StayFlow">View on GitHub →</a>
+   </div>
+  </article>
+ </div>
+
+ <article class="cap">
+  <div class="pic" style="--c:#9d174d">
+   <svg viewBox="0 0 120 96" fill="none" aria-hidden="true"><circle cx="34" cy="34" r="20" fill="#ffffff2e" stroke="#fff" stroke-width="3"/><circle cx="34" cy="34" r="7" fill="#fff"/><circle cx="80" cy="30" r="15" fill="#ffffff2e" stroke="#fff" stroke-width="3"/><circle cx="80" cy="30" r="5" fill="#fff"/><circle cx="62" cy="70" r="17" fill="#ffffff2e" stroke="#fff" stroke-width="3"/><circle cx="62" cy="70" r="6" fill="#fff"/><path d="M96 58l10-10M96 58l4 12" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/></svg>
+   <span>CellVision</span>
+  </div>
+  <div class="body">
+   <div class="kind">Graduation project · TÜBİTAK 2209-A research project</div>
+   <h3 style="font-size:20px;margin-bottom:8px">AI-powered automatic cell analysis system</h3>
+   <p>Segments and tracks cells in microscope images, extracts 15–20 features per cell, and turns them into readable reports with a vision-language model, all through a web interface.</p>
+   <div class="stats"><div><b>84.84%</b>median IoU</div><div><b>15–20</b>features per cell</div></div>
+   <ul class="chips"><li>Python</li><li>Cellpose</li><li>OpenCV</li><li>scikit-image</li><li>Hungarian algorithm</li><li>GPT-4 Vision</li></ul>
+  </div>
+ </article>
+</div></section>
+
+<section id="experience"><div class="wrap">
+ <h2>Experience</h2>
+ <p class="sub">Internship and team work.</p>
+ <div class="exp">
+  <div class="job">
+   <div class="when">Jul – Aug 2026<br>2 months</div>
+   <div>
+    <h3>Software Developer Intern</h3>
+    <div class="at">Manus Yazılım · R&amp;D department</div>
+    <ul>
+     <li>Fixed support tickets and improved backend and frontend of the company website and support system (Ruby on Rails); removed N+1 and unnecessary database queries.</li>
+     <li>Built features for MobileCRM (React Native) and WebCRM (Vue.js), such as business-card scanning with GPT-4o Vision.</li>
+    </ul>
+   </div>
+  </div>
+  <div class="job">
+   <div class="when">Oct 2025 – Jun 2026<br>Remote</div>
+   <div>
+    <h3>Volunteer Mobile Developer</h3>
+    <div class="at">UDK (startup)</div>
+    <ul><li>Built UI components for iOS and Android apps with React Native, working with the backend team; the team released 2–3 apps and games.</li></ul>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section id="skills" class="alt"><div class="wrap">
+ <h2>Skills</h2>
+ <p class="sub">Tools I have used in projects and at work.</p>
+ <div class="skills" id="sk"></div>
+</div></section>
+
+<section id="about"><div class="wrap about">
+ <div><h2 style="margin-bottom:16px">About me</h2><p class="lead">I like the problems behind the screen: what happens when two people click at the same time?</p></div>
+ <div>
+  <p>I graduated in Software Engineering from Bandırma Onyedi Eylül University in 2026. I focus on backend development with C# and .NET, and I also build the React and React Native clients for my APIs.</p>
+  <p>In my projects I try to work the way real teams do: layered architecture, integration tests against real databases in Docker, CI on every push, and READMEs that explain the decisions.</p>
+  <p>I am looking for a junior backend or full-stack role, remote or on-site.</p>
+ </div>
+</div></section>
+
+<section id="contact" class="contact alt"><div class="wrap">
+ <h2>Let's talk</h2>
+ <p class="sub">Write to me by email or on LinkedIn.</p>
+ <p style="font-size:clamp(18px,2.4vw,22px);font-weight:600;margin:0 0 22px"><a href="mailto:hulyagunes278@gmail.com" style="color:var(--acc);text-decoration:none">hulyagunes278@gmail.com</a></p>
+ <div class="btns">
+  <a class="btn pri" href="mailto:hulyagunes278@gmail.com">Send email</a>
+  <a class="btn" href="https://www.linkedin.com/in/hulyaguness">LinkedIn</a>
+  <a class="btn" href="https://github.com/hlygns">GitHub</a>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">© 2026 Hülya Güneş</div></footer>
+
+<script>
+{
+ const S=[
+  ['Backend',['C#','ASP.NET Core Web API','Entity Framework Core','LINQ','JWT','SignalR','Hangfire','Redis']],
+  ['Frontend & mobile',['React','TypeScript','React Native','Vue.js','Tailwind CSS']],
+  ['Databases',['SQL Server','PostgreSQL','MySQL','MongoDB']],
+  ['Testing & DevOps',['xUnit','Moq','Testcontainers','Docker','GitHub Actions','Nginx','Git']],
+  ['AI & data',['Python','OpenCV','Cellpose','scikit-learn','TensorFlow','Claude API']],
+  ['Practices',['OOP','SOLID','Clean Architecture','Design patterns']]
+ ];
+ document.getElementById('sk').innerHTML=S.map(([h,l])=>`<div><h3>${h}</h3><ul class="chips">${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+}
+</script>
+</body>
+</html>
